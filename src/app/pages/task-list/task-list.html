@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Danh sách công việc</h2>
+  <a class="btn btn-primary" routerLink="/tasks/add">Thêm công việc</a>
+</div>
+
+<div *ngIf="loading()" class="text-center py-4">Đang tải...</div>
+
+<div *ngIf="errorMessage()" class="alert alert-danger">{{ errorMessage() }}</div>
+
+<div *ngIf="!loading() && !errorMessage() && tasks().length === 0" class="alert alert-info">
+  Chưa có công việc nào.
+</div>
+
+<div class="table-responsive" *ngIf="!loading() && !errorMessage() && tasks().length > 0">
+  <table class="table table-striped table-bordered align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Tiêu đề</th>
+        <th>Mô tả</th>
+        <th>Hạn hoàn thành</th>
+        <th>Trạng thái</th>
+        <th>Ưu tiên</th>
+        <th class="text-nowrap">Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of tasks(); let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ task.title }}</td>
+        <td>{{ task.description }}</td>
+        <td>{{ task.dueDate }}</td>
+        <td>
+          <span class="badge" [class.bg-success]="task.status"
+                [class.bg-secondary]="!task.status">
+            {{ task.status ? 'Đã hoàn thành' : 'Chưa hoàn thành' }}
+          </span>
+        </td>
+        <td>
+          <span>
+            {{ task.priority === 'low' ? 'Thấp' : task.priority === 'medium' ? 'Trung bình' : 'Cao' }}
+          </span>
+        </td>
+        <td class="text-nowrap">
+          <a class="btn btn-warning btn-sm me-2" [routerLink]="['/tasks/edit', task.id]">Sửa</a>
+          <button class="btn btn-danger btn-sm" type="button" (click)="deleteTask(task)">Xóa</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

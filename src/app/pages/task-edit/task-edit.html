@@ -1,0 +1,48 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">
+        <h3 class="mb-0">Chỉnh sửa công việc</h3>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label for="title" class="form-label">Tiêu đề</label>
+            <input id="title" class="form-control" formControlName="title"
+                   [class.is-invalid]="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Mô tả</label>
+            <textarea id="description" class="form-control" rows="3"
+                      formControlName="description"
+                      [class.is-invalid]="taskForm.get('description')?.invalid && taskForm.get('description')?.touched"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="dueDate" class="form-label">Ngày hoàn thành</label>
+            <input id="dueDate" type="date" class="form-control" formControlName="dueDate"
+                   [class.is-invalid]="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched">
+          </div>
+
+          <div class="mb-3">
+            <label for="priority" class="form-label">Ưu tiên</label>
+            <select id="priority" class="form-select" formControlName="priority">
+              <option value="low">Thấp</option>
+              <option value="medium">Trung bình</option>
+              <option value="high">Cao</option>
+            </select>
+          </div>
+
+          <div class="form-check mb-4">
+            <input id="status" type="checkbox" class="form-check-input" formControlName="status">
+            <label for="status" class="form-check-label">Đã hoàn thành</label>
+          </div>
+
+          <button class="btn btn-primary" type="submit" [disabled]="taskForm.invalid">Cập nhật</button>
+          <a class="btn btn-secondary ms-2" routerLink="/tasks">Hủy</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
